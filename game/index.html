@@ -181,6 +181,14 @@ mark{color:var(--amber);background:#fff1ce;font-size:12px;font-weight:700;paddin
 .evidence{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;display:grid;gap:25px;grid-template-columns:1fr 1fr;font-size:14px;color:#545257}
 .evidence b{color:var(--ink)}
 .drills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#coaching article{padding:20px}
+#coaching ol{margin:0;padding-left:21px}
+#coaching li{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
+#coaching li::marker{font-weight:700;color:var(--wine)}
+#coaching p{font-size:14px;margin:4px 0 9px}
+#coaching button{color:var(--teal);border-radius:6px}
+#coaching button:hover{text-decoration:underline}
+#coaching img{width:76px;aspect-ratio:960/544;border-radius:5px}
 .drill{padding:22px;display:flex;flex-direction:column;gap:15px}
 .drill h3{font-size:22px}
 .drill p{font-size:15px}
@@ -288,7 +296,7 @@ body:has(dialog[open]){overflow:hidden}
    <svg viewBox="0 0 36 40" aria-hidden="true"><rect width="36" height="40" rx="8" fill="#852547"/><path stroke="#fff" stroke-width="1.6" fill="none" d="M6 33V7h24v26H6ZM6 20h24M18 20v13M6 26h6v-6m12 0v6h6"/><path stroke="#f8b8c7" d="m12 17 9-5"/><circle cx="22" cy="11.5" r="2.5" fill="#ffcc8c"/></svg>
    <span>Court<span>Notes</span></span>
   </a>
-  <nav aria-label="Report sections"><a href="#flow">Game flow</a><a href="#film">Film room</a><a href="#log">Rally log</a><a href="#practice">Training</a></nav>
+  <nav aria-label="Report sections"><a href="#flow">Game flow</a><a href="#coaching">Coaching</a><a href="#film">Film room</a><a href="#log">Rally log</a><a href="#practice">Training</a></nav>
   <button class="btn solid" id="loader" aria-controls="panel" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Load Match Video</span></button>
  </div>
 </header>
@@ -338,6 +346,47 @@ body:has(dialog[open]){overflow:hidden}
    </div>
   </div>
   <p class="reading"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg><span><b>From 2–3, White won eight straight.</b> Three lasted over 20 seconds. Burgundy stayed in those exchanges, but White found space on the right in all three. Compare <button class="inklink" data-open="7">rally 7</button>, <button class="inklink" data-open="8">8</button> and <button class="inklink" data-open="11">11</button> before blaming fitness.</span></p>
+ </section>
+ <section id="coaching" aria-labelledby="coachTitle">
+  <div class="row between heading">
+   <div><div class="kicker">Coach’s notes</div><h2 id="coachTitle">Burgundy’s game review</h2></div>
+   <span class="small muted">Ranked within each list. Select a frame to see the rally.</span>
+  </div>
+  <div class="drills">
+   <article class="card">
+    <h3>Top strengths</h3>
+    <ol>
+     <li data-rally="3" data-beat="1"><b>Making space with depth</b>
+      <p>Your crosscourt return made White turn toward the back glass. You were already moving back to the T while he was still chasing.</p></li>
+     <li data-rally="5" data-beat="2"><b>Spotting the open corner</b>
+      <p>From low on the right, you sent White all the way to the front left. Keep that option when you can control the racket face.</p></li>
+     <li data-rally="12" data-beat="0"><b>Taking the ball early</b>
+      <p>Your volley from the right made White stretch left. Keep the racket up so you can take that chance again.</p></li>
+    </ol>
+   </article>
+   <article class="card">
+    <h3>Top areas to improve</h3>
+    <ol>
+     <li data-rally="9" data-beat="1"><b>Make deep returns repeatable</b>
+      <p>Here White stepped forward instead of turning as he did in rally 3. If the crosscourt is within his reach, aim high and straight beyond the service box.</p></li>
+     <li data-rally="12" data-beat="1"><b>Time your first step</b>
+      <p>After that good volley, you moved right before the reply went left. Land a light split step as White hits, then push toward the ball.</p></li>
+     <li data-rally="4" data-beat="2"><b>Leave room on the lift</b>
+      <p>Stretched in the back left, you lifted above the out line. Keep the lift, but aim well below that line and above the service line.</p></li>
+    </ol>
+   </article>
+   <article class="card">
+    <h3>Learn from White</h3>
+    <ol>
+     <li data-rally="13" data-beat="1"><b>Attack before the T is covered</b>
+      <p>White intercepted your lift high on the left and played right while you were still turning. When you have a clear volley, aim away from the recovering player.</p></li>
+     <li data-rally="8" data-beat="2"><b>Switch when the space opens</b>
+      <p>With both of you in the front left, White played across to the open right side. Before repeating a short shot, check where your opponent is standing.</p></li>
+     <li data-rally="11" data-beat="1"><b>Turn defence into length</b>
+      <p>From the front right, White sent the ball straight past you to the back glass. If your opponent follows you forward, play deep behind them.</p></li>
+    </ol>
+   </article>
+  </div>
  </section>
  <section id="film" aria-labelledby="filmTitle">
   <div class="row between heading">
@@ -477,6 +526,14 @@ for(const event of ['mouseover','focusin'])$('chart').addEventListener(event,e=>
 for(const event of ['mouseleave','focusout'])$('chart').addEventListener(event,()=>$('hint').textContent=defaultHint());
 drawChart(false);
 $('hero').src=rallies[4].stills[1];
+for(const item of $('coaching').querySelectorAll('li')){
+  const r=rallies[Number(item.dataset.rally)-1], index=Number(item.dataset.beat);
+  const button=document.createElement('button');
+  button.className='row num';
+  button.innerHTML=`<img alt="" loading="lazy" src="${r.stills[index]}">Rally ${pad(r.id)} · ${clock(r.times[index])}<svg class="i" aria-hidden="true"><use href="#i-next"/></svg>`;
+  button.onclick=()=>goFilm(r.id,index);
+  item.append(button);
+}
 $('rally').innerHTML=rallies.map(r=>`<option value="${r.id}">Rally ${pad(r.id)} · ${score(r)}</option>`).join('');
 $('chapters').innerHTML=featured.map(([n,title])=>`<button data-chapter="${n}"><img alt="" src="${rallies[n-1].stills[rallies[n-1].mark]}"><span><span class="num">RALLY ${pad(n)}</span>${title}</span></button>`).join('');
 function showBeat(index){
@@ -487,7 +544,7 @@ function showBeat(index){
   $('caption').textContent=current.labels[beat];
   [...$('beats').children].forEach((button,i)=>press(button,i===beat));
 }
-function selectRally(n){
+function selectRally(n,frameIndex){
   current=rallies[n-1];
   $('prev').disabled=n===1;
   $('next').disabled=n===rallies.length;
@@ -504,11 +561,11 @@ function selectRally(n){
   for(const b of $('chapters').children)press(b,Number(b.dataset.chapter)===n);
   $('beats').innerHTML=current.times.map((t,i)=>`<button data-time="${clock(t)}"><img src="${current.stills[i]}" alt=""><span>${['Setup','Decision','Reply'][i]}<small>${clock(t)}</small></span></button>`).join('');
   [...$('beats').children].forEach((button,i)=>button.onclick=()=>showBeat(i));
-  showBeat(current.mark);
+  showBeat(frameIndex??current.mark);
   markChart();
 }
-function goFilm(n){
-  selectRally(n);
+function goFilm(n,frameIndex){
+  selectRally(n,frameIndex);
   $('film').scrollIntoView();
   $('rally').focus({preventScroll:true});
 }
